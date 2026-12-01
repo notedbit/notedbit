@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-de="Loran Mustafa · Wirtschaftsinformatik und Softwareprojekte | notedbit">Loran Mustafa · Business Information Systems and Software Projects | notedbit</title>
-  <meta name="description" content="Loran Mustafa studies Business Information Systems at TU Braunschweig. Explore his work in software development, automation and Linux." data-content-de="Loran Mustafa studiert Wirtschaftsinformatik an der TU Braunschweig. Hier zeigt er Projekte aus Softwareentwicklung, Automatisierung und Linux.">
+  <meta name="description" content="Loran Mustafa studies Business Information Systems at TU Braunschweig. Explore a playable Dungeon Crawler, the notedbit source code and projects in Python and Linux." data-content-de="Loran Mustafa studiert Wirtschaftsinformatik an der TU Braunschweig. Sein Portfolio zeigt einen spielbaren Dungeon Crawler, den notedbit-Quellcode und Projekte mit Python und Linux.">
   <meta name="theme-color" content="#121615">
   <link rel="canonical" href="https://notedbit.com/">
   <meta property="og:type" content="website">
@@ -13,6 +13,8 @@
   <meta property="og:description" content="Portfolio of Loran Mustafa, Business Information Systems student at TU Braunschweig." data-content-de="Portfolio von Loran Mustafa, Student der Wirtschaftsinformatik an der TU Braunschweig.">
   <meta property="og:url" content="https://notedbit.com/">
   <meta property="og:image" content="https://notedbit.com/assets/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="notedbit · Loran Mustafa" data-content-de="notedbit · Loran Mustafa">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css">
@@ -48,9 +50,12 @@
         <p class="home-university">Technische Universität Braunschweig</p>
       </div>
       <div class="home-intro-copy">
-        <p data-de="Ich entwickle Software mit Python und C++, baue Webanwendungen und automatisiere Aufgaben unter Linux.">I write software in Python and C++, build for the web and automate tasks on Linux.</p>
+        <p data-de="Ich entwickle Software mit C++, Python und JavaScript und automatisiere wiederkehrende Aufgaben unter Linux.">I develop software in C++, Python and JavaScript and automate recurring tasks on Linux.</p>
         <p data-de="Ich suche eine Werkstudentenstelle oder ein Praktikum in der IT.">I’m looking for a working student role or an internship in IT.</p>
-        <a class="portfolio-link" href="#contact"><span data-de="Kontakt aufnehmen">Get in touch</span> <span class="link-arrow" aria-hidden="true">↓</span></a>
+        <ul class="portfolio-links home-intro-actions">
+          <li><a class="home-primary-link" href="#work" data-de="Projekte ansehen">View projects</a></li>
+          <li><a class="portfolio-link" href="#contact" data-de="Kontakt aufnehmen">Get in touch</a></li>
+        </ul>
       </div>
     </section>
 
@@ -60,32 +65,11 @@
         <a class="portfolio-link" href="projects/"><span data-de="Zum Projektarchiv">Browse the archive</span> <span class="link-arrow" aria-hidden="true">↗</span></a>
       </header>
 
-      <article class="project-feature project-feature--video" id="featured-video">
-        <div class="project-feature-copy">
-          <p class="home-meta" data-de="Python · Prototyp · 2026">Python · Prototype · 2026</p>
-          <h3 data-de="Automatisierte Videoproduktion">Automated Video Production</h3>
-          <p data-de="Ich habe eine Python-Pipeline gebaut, die aus Produktdaten vertonte Hochkantvideos erzeugt. Qwen liefert das Skript, Kokoro synthetisiert die Sprache und FFmpeg rendert Szenen und Untertitel.">I built a Python pipeline that turns product data into narrated vertical videos. Qwen generates the script, Kokoro synthesizes speech and FFmpeg renders the scenes and captions.</p>
-          <ul class="portfolio-links">
-            <li><a class="portfolio-link" href="projects/trendingtrove.html"><span data-de="Pipeline und Tests">Pipeline and test results</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-          </ul>
-        </div>
-        <figure class="project-video">
-          <video controls playsinline preload="none" poster="assets/trending-trove-poster.jpg" width="540" height="960" aria-label="Generated product video prototype" data-aria-label-de="Generierter Produktvideo-Prototyp" aria-describedby="video-caption">
-            <source src="assets/trending-trove-prototype.mp4" type="video/mp4">
-          </video>
-          <figcaption id="video-caption">
-            <span class="home-meta" data-de="62,5 s · 1080 × 1920">62.5 s · 1080 × 1920</span>
-            <span data-de="Frühe gerenderte Ausgabe. Der separat dokumentierte Linux-Test lief mit einer anderen Videodatei.">Early rendered output. The separately documented Linux test used a different video file.</span>
-            <a class="portfolio-link" href="projects/trendingtrove.html#video-sample"><span data-de="Zum Videobeispiel">Open the video sample</span> <span class="link-arrow" aria-hidden="true">↗</span></a>
-          </figcaption>
-        </figure>
-      </article>
-
       <article class="project-feature project-feature--game" id="featured-dungeon">
         <div class="project-feature-copy">
           <p class="home-meta" data-de="C++ · Eigenständige Studienarbeit · 2022/23">C++ · Independent coursework · 2022/23</p>
           <h3>Dungeon Crawler</h3>
-          <p data-de="Für eine Studienarbeit habe ich die rasterbasierte Spiellogik, Kämpfe und die zufällige Levelgenerierung in C++ entwickelt. Eine spätere JavaScript-Adaption macht ausgewählte Mechaniken im Browser spielbar.">For an independent university project I wrote grid-based game logic, combat and randomized level generation in C++. A later JavaScript adaptation makes selected mechanics playable in the browser.</p>
+          <p data-de="Für meine C++-Studienarbeit habe ich Spiellogik auf einem Raster, Kämpfe und zufällige Level entwickelt. In der späteren JavaScript-Adaption kannst du eine Figur wählen, den Dungeon erkunden und Truhen öffnen.">For my C++ coursework, I implemented grid-based game logic, combat and random levels. The later JavaScript adaptation lets you choose a character, explore the dungeon and open chests.</p>
           <ul class="portfolio-links">
             <li><a class="portfolio-link" href="games/dungeoncrawler/"><span data-de="Im Browser spielen">Play in the browser</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
             <li><a class="portfolio-link" href="projects/dungeoncrawler.html"><span data-de="Original und Adaption">Original and adaptation</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
@@ -101,26 +85,46 @@
         <div class="project-feature-copy">
           <p class="home-meta" data-de="HTML · CSS · JavaScript · 2026">HTML · CSS · JavaScript · 2026</p>
           <h3 data-de="Dieses Portfolio">This Portfolio</h3>
-          <p data-de="Ich habe notedbit als statische, zweisprachige Website mit durchsuchbarem Projektarchiv gebaut. Die Seite läuft auf GitHub Pages unter meiner eigenen Domain.">I built notedbit as a static bilingual website with a searchable project archive. It runs on GitHub Pages under my own domain.</p>
+          <p data-de="Ich habe notedbit als zweisprachige, statische Website entwickelt. JavaScript filtert das Projektarchiv im Browser und speichert die Sprachauswahl lokal. GitHub Pages liefert die Website unter notedbit.com aus.">I built notedbit as a bilingual static site. JavaScript filters the project archive in the browser and saves the language preference locally. GitHub Pages serves the site at notedbit.com.</p>
         </div>
         <ul class="project-source-links">
           <li><a href="projects/web-development.html"><span data-de="Aufbau und Veröffentlichung">Structure and deployment</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
           <li><a href="https://github.com/notedbit/notedbit"><span data-de="Quellcode auf GitHub">Source on GitHub</span><span class="link-arrow" aria-hidden="true">↗</span></a></li>
         </ul>
       </article>
+
+      <article class="project-feature project-feature--video" id="featured-video">
+        <div class="project-feature-copy">
+          <p class="home-meta" data-de="Python · Prototyp · 2026">Python · Prototype · 2026</p>
+          <h3 data-de="Automatisierte Videoproduktion">Automated Video Production</h3>
+          <p data-de="Ich habe einen Python-Prototyp entwickelt, der Produktdaten in vertonte Hochformatvideos umwandelt. Die Pipeline verbindet Qwen für Skripte, Kokoro für Sprachsynthese und FFmpeg für den Videoexport.">I built a Python prototype that turns product data into narrated vertical videos. The pipeline connects Qwen for scripts, Kokoro for speech synthesis and FFmpeg for video export.</p>
+          <ul class="portfolio-links">
+            <li><a class="portfolio-link" href="projects/trendingtrove.html"><span data-de="Pipeline und bisherige Tests">Pipeline and prior tests</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <figure class="project-video">
+          <video controls playsinline preload="none" poster="assets/trending-trove-poster.jpg" width="540" height="960" aria-label="Generated product video prototype" data-aria-label-de="Generierter Produktvideo-Prototyp" aria-describedby="video-caption">
+            <source src="assets/trending-trove-prototype.mp4" type="video/mp4">
+          </video>
+          <figcaption id="video-caption">
+            <span class="home-meta" data-de="62,5 s · 1080 × 1920">62.5 s · 1080 × 1920</span>
+            <span data-de="Frühe Prototypausgabe. Der dokumentierte Linux-Test erzeugte ein anderes Video.">Early prototype output. The documented Linux test produced a separate video.</span>
+          </figcaption>
+        </figure>
+      </article>
     </section>
 
     <section class="home-profile shell" id="about" tabindex="-1" aria-labelledby="about-title">
       <div class="home-profile-copy">
-        <h2 id="about-title" data-de="Linux und Systeme">Linux and systems</h2>
+        <h2 id="about-title" data-de="Technische Praxis">Technical experience</h2>
         <p data-de="Unter Kubuntu habe ich ein System auf NVMe migriert, Boot- und Netzwerkprobleme untersucht und Paketupdates mit Shell-Skripten und systemd-Timern automatisiert.">On Kubuntu I migrated a system to NVMe, investigated boot and network issues and automated package updates with shell scripts and systemd timers.</p>
         <a class="portfolio-link" href="projects/linux-automation.html"><span data-de="Fallstudie zur Systemautomatisierung">System automation case study</span> <span class="link-arrow" aria-hidden="true">↗</span></a>
       </div>
       <div class="home-skills" id="skills">
-        <h3 data-de="Technologien in der Praxis">Technologies in practice</h3>
+        <h3 data-de="Technologien und Arbeitsproben">Technologies and work samples</h3>
         <dl>
           <div>
-            <dt>Python · FFmpeg · PySide6</dt>
+            <dt>Python · FFmpeg</dt>
             <dd><a href="projects/trendingtrove.html" data-de="Videoproduktion">Video production</a></dd>
           </div>
           <div>
@@ -128,7 +132,7 @@
             <dd><a href="projects/dungeoncrawler.html">Dungeon Crawler</a></dd>
           </div>
           <div>
-            <dt>HTML · CSS · Git</dt>
+            <dt>HTML · CSS · JavaScript · Git</dt>
             <dd><a href="projects/web-development.html" data-de="Dieses Portfolio">This portfolio</a></dd>
           </div>
           <div>

@@ -35,14 +35,14 @@
 <main id="main-content" tabindex="-1">
   <header class="project-intro section-shell">
     <h1 data-de="Projektarchiv">Project archive</h1>
-    <p class="project-lede" data-de="Software, Systemadministration, Medien und Studienarbeiten.">Browse software, system administration, media and coursework.</p>
+    <p class="project-lede" data-de="Software, Systemadministration, Studienarbeiten und Medienprojekte mit Fallstudien und ausgewählten Arbeitsproben.">Software, system administration, coursework and media projects with case studies and selected work samples.</p>
   </header>
   <div class="archive-tools section-shell" data-archive-tools hidden>
     <div class="archive-query">
       <label for="project-search" class="sr-only"><span data-de="Projekte suchen">Search projects</span></label>
       <input id="project-search" type="search" autocomplete="off" placeholder="Search by name or technology" data-placeholder-de="Nach Namen oder Technologie suchen">
       <p class="archive-filter-feedback" data-result-count role="status"></p>
-      <button class="archive-reset" type="button" data-archive-reset hidden><span data-de="Filter zurücksetzen">Reset filters</span></button>
+      <button aria-controls="project-groups" class="archive-reset" type="button" data-archive-reset hidden><span data-de="Filter zurücksetzen">Reset filters</span></button>
     </div>
     <div class="archive-filters" role="group" aria-label="Filter by category" data-aria-label-de="Nach Kategorie filtern">
       <button aria-controls="project-groups" aria-pressed="true" data-filter="all" type="button"><span data-de="Alle Projekte">All projects</span></button>
@@ -66,7 +66,7 @@
     <section class="archive-group" id="software" aria-labelledby="software-label">
       <h2 id="software-label" class="archive-group-label" data-de="Software">Software</h2>
       <div class="archive-records">
-        <details class="archive-record" id="video" data-category="software" data-sort-year="2026">
+        <details class="archive-record" id="video" data-category="software" data-sort-year="2026" data-featured-order="4" data-search-keywords="TrendingTrove Trending Trove">
           <summary>
             <span class="archive-record-year">2026</span>
             <span class="archive-record-heading">
@@ -144,7 +144,7 @@
             </div>
           </div>
         </details>
-        <details class="archive-record" id="dungeon" data-category="software" data-sort-year="2023">
+        <details class="archive-record" id="dungeon" data-category="software" data-sort-year="2023" data-featured-order="2">
           <summary>
             <span class="archive-record-year">2022/23</span>
             <span class="archive-record-heading">
@@ -178,7 +178,7 @@
     <section class="archive-group" id="systems" aria-labelledby="systems-label">
       <h2 id="systems-label" class="archive-group-label" data-de="Web &amp; Systeme">Web &amp; systems</h2>
       <div class="archive-records">
-        <details class="archive-record" id="website" data-category="systems" data-sort-year="2026">
+        <details class="archive-record" id="website" data-category="systems" data-sort-year="2026" data-featured-order="1" data-search-keywords="notedbit">
           <summary>
             <span class="archive-record-year">2026</span>
             <span class="archive-record-heading">
@@ -196,7 +196,7 @@
             </div>
           </div>
         </details>
-        <details class="archive-record" id="linux" data-category="systems" data-sort-year="2026">
+        <details class="archive-record" id="linux" data-category="systems" data-sort-year="2026" data-featured-order="3">
           <summary>
             <span class="archive-record-year">2026</span>
             <span class="archive-record-heading">

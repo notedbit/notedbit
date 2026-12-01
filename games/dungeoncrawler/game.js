@@ -23,7 +23,6 @@
   const loadStatus = document.querySelector("[data-load-status]");
   const resetButton = document.querySelector("[data-reset]");
   const fullscreenButton = document.querySelector("[data-fullscreen]");
-  const gameFrame = document.querySelector(".game-frame");
   const playAgainButton = document.querySelector("[data-play-again]");
   const characterButtons = [...document.querySelectorAll("[data-character]")];
   const moveButtons = [...document.querySelectorAll("[data-move]")];
@@ -49,6 +48,7 @@
   let assetsReady = false;
   let loadingSprites = false;
   let startRequested = false;
+  let levelTimer = 0;
 
   function randInt(min, maxInclusive) {
     return Math.floor(Math.random() * (maxInclusive - min + 1)) + min;
@@ -161,6 +161,16 @@
       if (hasPath(grid, START, exit)) break;
     }
 
+    // Keep an exit reachable even if the bounded generation attempts fail.
+    if (!hasPath(grid, START, exit)) {
+      for (let x = Math.min(START.x, exit.x); x <= Math.max(START.x, exit.x); x += 1) {
+        grid[START.y][x] = blankTile(x, START.y);
+      }
+      for (let y = exit.y + 1; y < START.y; y += 1) {
+        grid[y][exit.x] = blankTile(exit.x, y);
+      }
+    }
+
     const enemies = [];
     for (let y = 1; y < GRID - 1; y += 1) {
       for (let x = 1; x < GRID - 1; x += 1) {
@@ -184,7 +194,6 @@
     state.player.x = START.x;
     state.player.y = START.y;
     setTeleportMode(false);
-    state.turnLocked = false;
     setMessage(`Level ${state.level}. Reach the gate at the top.`);
   }
 
@@ -301,9 +310,8 @@
 
     if (defender.hp <= 0) {
       defender.alive = false;
-      if (defender === state.player) {
-        endGame();
-      } else if (attacker === state.player) {
+      if (defender === state.player) return;
+      if (attacker === state.player) {
         killEnemy(defender);
       } else {
         const tile = gridAt(state.grid, defender.x, defender.y);
@@ -351,8 +359,7 @@
 
     if (entity === state.player && tile.type === "gate") {
       state.levelComplete = true;
-      draw();
-      window.setTimeout(nextLevel, 480);
+      levelTimer = window.setTimeout(nextLevel, 480);
       return true;
     }
 
@@ -396,21 +403,9 @@
   }
 
   function afterPlayerTurn() {
-    if (!state.player.alive || state.levelComplete) return;
-
     applyPoison(state.player);
-    if (!state.player.alive) {
-      endGame();
-      draw();
-      return;
-    }
-
-    moveEnemies();
-    draw();
-
-    if (!state.player.alive) {
-      endGame();
-    }
+    if (state.player.alive) moveEnemies();
+    if (!state.player.alive) endGame();
   }
 
   function directionVector(direction) {
@@ -423,7 +418,7 @@
   }
 
   function playerMove(direction) {
-    if (!state || !state.running || state.turnLocked || !state.player.alive) return;
+    if (!state || !state.running || state.levelComplete || !state.player.alive) return;
 
     const [dx, dy] = directionVector(direction);
     const wantsTeleport = state.teleportMode && state.player.type === "mage";
@@ -453,7 +448,7 @@
   }
 
   function toggleTeleport() {
-    if (!state || !state.running || !state.player.alive) return;
+    if (!state || !state.running || state.levelComplete || !state.player.alive) return;
 
     if (state.player.type !== "mage") {
       setMessage("Teleport is a Mage ability.");
@@ -502,8 +497,7 @@
       level: 1,
       levelComplete: false,
       teleportMode: false,
-      running: true,
-      turnLocked: false
+      running: true
     };
 
     createLevel();
@@ -517,6 +511,7 @@
   }
 
   function nextLevel() {
+    levelTimer = 0;
     if (!state || !state.player.alive) return;
     state.level += 1;
     state.levelComplete = false;
@@ -538,10 +533,11 @@
     overlay.classList.add("is-visible");
     canvas.tabIndex = -1;
     playAgainButton.focus();
-    updateHud();
   }
 
   function showStartScreen() {
+    window.clearTimeout(levelTimer);
+    levelTimer = 0;
     startRequested = false;
     loadStatus.textContent = "";
     state = null;

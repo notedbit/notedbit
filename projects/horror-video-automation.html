@@ -36,17 +36,17 @@
   <header class="project-intro section-shell">
     <a class="project-back" href="./#horror"><span data-de="Projektarchiv">Project archive</span> <span aria-hidden="true">←</span></a>
     <h1 data-de="Automatisierte Horrorstory- und Videoproduktion">Automated Horror Story &amp; Video Production</h1>
-    <p class="project-lede" data-de="Ich habe einen separaten lokalen Python-Ablauf entwickelt, der fiktive Kurzgeschichten in vertonte Videos mit generierten Bildern und Untertiteln umwandelt.">I built a separate local Python workflow to turn short fictional stories into narrated videos with synthesized imagery and subtitles.</p>
+    <p class="project-lede" data-de="Für fiktive Kurzgeschichten habe ich eine eigene lokale Python-Pipeline aufgebaut. Sie erzeugt eine Vertonung, Szenenbilder und Untertitel für kurze Videos.">I built a local Python pipeline that turns fictional stories into short videos with narration, generated scene images and captions.</p>
     <p class="project-meta"><span>2026</span><span data-de="Prototyp mit generierter Ausgabe">Prototype with generated output</span><span>Python · FFmpeg</span></p>
     <a class="project-link" href="#horror-sample"><span data-de="Ausschnitt ansehen">Watch the excerpt</span> <span aria-hidden="true">→</span></a>
   </header>
   <section class="project-evidence section-shell" id="horror-sample">
     <div>
       <h2 data-de="Generierter Ausschnitt">Generated excerpt</h2>
-      <p data-de="42 Sekunden aus einer 2:53 Minuten langen Ausgabe vom 24. September 2026.">42 seconds from a 2:53 output generated on 24 September 2026.</p>
-      <p id="visual-summary"><strong data-de="Bildbeschreibung">Visual summary</strong>. <span data-de="Der Ausschnitt zeigt einen nebligen Wald und einen leeren Flur. In den eingeblendeten Untertiteln leuchten einzelne Wörter auf.">The excerpt shows a foggy forest and an empty corridor. Individual words light up in the subtitles displayed on screen.</span></p>
+      <p id="video-info" data-de="42 Sekunden aus einer 2:53 Minuten langen Ausgabe vom 24. September 2026. Die Untertitel sind ins Bild eingebrannt. Eine separate Untertitelspur und ein vollständiges Transkript fehlen.">42 seconds from a 2:53 output generated on 24 September 2026. The captions are burned into the video. A separate caption track and a full transcript are unavailable.</p>
+      <p id="visual-summary"><strong data-de="Bildbeschreibung">Visual summary</strong><br><span data-de="Ausschnitte der Erzählung erscheinen zuerst auf dunkelgrünem Grund, dann vor einem nebligen Wald und in einem leeren Flur. In den eingeblendeten Untertiteln leuchten einzelne Wörter im Takt der Erzählung auf.">Excerpts from the story first appear on a dark green background, then over a foggy forest and an empty corridor. Individual words are highlighted as the narration progresses.</span></p>
     </div>
-    <video aria-describedby="visual-summary" controls playsinline preload="none" width="270" height="480"
+    <video aria-describedby="video-info visual-summary" controls playsinline preload="none" width="270" height="480"
         poster="../assets/horror-generated-frame.jpg" aria-label="Excerpt from generated horror short" data-aria-label-de="Ausschnitt aus generiertem Horror-Kurzvideo">
         <source src="../assets/horror-generated-excerpt.mp4" type="video/mp4">
       </video>
@@ -54,13 +54,14 @@
   <section class="project-section section-shell">
     <h2 data-de="Vertonung und Untertitel synchronisieren">Aligning narration and subtitles</h2>
     <div>
-      <p data-de="Die archivierte Python-Pipeline trennt Textgenerierung, Sprachsynthese und Bilderzeugung. Wortzeitmarken steuern die Untertitel. FFmpeg verbindet Szenen, Vertonung und Untertitel zum Video.">The archived Python workflow separates story generation, speech synthesis and image generation. Word timings drive the subtitles, and FFmpeg combines the scenes, narration and subtitles into a clip.</p>
+      <p data-de="Die Python-Pipeline trennt Textgenerierung, Sprachsynthese und Bilderzeugung. Wortzeitmarken synchronisieren die hervorgehobenen Untertitel mit der Vertonung. FFmpeg verbindet die Szenen, den Ton und die Untertitel zur Videodatei.">The Python workflow separates story generation, speech synthesis and image generation. Word-level timestamps synchronize the caption highlights with the narration. FFmpeg combines scenes, audio and captions into the video file.</p>
     </div>
   </section>
   <section class="project-section section-shell">
-    <h2 data-de="Geprüfter Umfang">Tested scope</h2>
+    <h2 data-de="Offline-Tests und Stapelverarbeitung">Offline tests and batch processing</h2>
     <div>
-      <p data-de="Im Audit vom November 2026 bestanden 530 Offline-Tests und 42 Untertests. Im früheren Batch-Bericht waren 3 von 12 Ausgaben erfolgreich. Ein neuer vollständiger Modelllauf und ein kompletter Batch-Lauf sind noch nicht verifiziert.">In the November 2026 audit, 530 offline tests plus 42 subtests passed. The previous batch report recorded 3 successful outputs out of 12. Fresh full model inference and a complete batch run are still unverified.</p>
+      <p data-de="Die Quellcodeprüfung vom November 2026 dokumentiert 530 bestandene Offline-Tests und 42 bestandene Untertests. Im früheren Batch-Bericht waren 3 von 12 Ausgaben erfolgreich.">The November 2026 source review recorded 530 passing offline tests and 42 passing subtests. The earlier batch report recorded 3 successful outputs out of 12.</p>
+      <p data-de="Die Stapelverarbeitung bleibt unzuverlässig. Die Python-Quellen liegen im privaten Archiv. Ein aktueller vollständiger Durchlauf mit den Modellen steht aus.">Batch processing remains unreliable. The Python source is archived privately. A fresh end-to-end run with the models is still pending.</p>
     </div>
   </section>
   <div class="project-end section-shell">

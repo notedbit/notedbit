@@ -7,9 +7,10 @@
   if (!ctx) return;
   const W = canvas.width, H = canvas.height, STEP = 1 / 60, TAU = Math.PI * 2;
   const colors = ['#a7edff','#f2a9dc','#e6d18f','#b0b4ff','#85e6c7','#f6bc91'];
+  const plinkoBonuses = [1, 1, 2, 1, 1, 2];
   const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
-  const rngFactory = seed => { let n = (Number(seed) || 1) >>> 0; return () => { n = (1664525 * n + 1013904223) >>> 0; return n / 4294967296; }; };
-  let rand, balls, particles, seconds, score, current, rafLast = 0, accumulator = 0, ringR = 155, round = 0, nextRound = 0, nextRoundCount = 1;
+  const rngFactory = seed => { let n = Number(seed) >>> 0; return () => { n = (1664525 * n + 1013904223) >>> 0; return n / 4294967296; }; };
+  let rand, balls, particles, seconds, score, current, rafLast = 0, accumulator = 0, ringR = 155, nextRound = 0, nextRoundCount = 1;
   let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let frameRequest = 0;
   const language = () => document.documentElement.lang;
@@ -19,9 +20,10 @@
   function ball(x,y,vx,vy,r=8) { return { x,y,vx,vy,r,color:colors[Math.floor(rand()*colors.length)],trail:[] }; }
   function spawn(x=180,y=300) { if (balls.length >= 80) return; let ang = rand()*TAU;balls.push(ball(x,y,Math.cos(ang)*speed(),Math.sin(ang)*speed(),8)); }
   function reset() {
-    current = $('mode').value; rand = rngFactory($('seed').value); balls=[]; particles=[]; seconds=0;score=0;ringR=154;round=0;nextRound=0;nextRoundCount=1;accumulator=0;
+    current = $('mode').value; rand = rngFactory($('seed').value); balls=[]; particles=[]; seconds=0;score=0;ringR=154;nextRound=0;nextRoundCount=1;accumulator=0;
     if (current === 'plinko') spawnPlinko(1); else if (current === 'escape') { spawn(205,184); balls[0].vx=15; balls[0].vy=-speed()*1.2; } else spawn(180,288);
-    $('mode-label').textContent = $('mode').selectedOptions[0].textContent;
+    $('speed').disabled = current === 'plinko';
+    updateLabels();
     updateStats(); draw();
   }
   function spawnPlinko(count) {for(let i=0;i<count && balls.length<80;i++) balls.push(ball(180+(rand()-.5)*46,90-i*.2,(rand()-.5)*35,0,7));}
@@ -64,13 +66,30 @@
   }
   const pegs=[];for(let row=0;row<9;row++)for(let col=0;col<(row%2===0?8:7);col++)pegs.push([44+col*39+(row%2?19.5:0),185+row*42]);
   function stepPlinko(dt){
-    if(!balls.length){if(seconds>=nextRound){round++;spawnPlinko(Math.min(30,Math.max(1,nextRoundCount)));}return;}
+    if(!balls.length){if(seconds>=nextRound)spawnPlinko(nextRoundCount);return;}
     const landed=[];
     for(const b of balls){integrate(b,dt,gravity()*1.5);b.vx*=1-.035*dt;
       if(b.x<25+b.r){b.x=25+b.r;b.vx=Math.abs(b.vx)*.92;}else if(b.x>335-b.r){b.x=335-b.r;b.vx=-Math.abs(b.vx)*.92;}
       for(const [x,y] of pegs){const dx=b.x-x,dy=b.y-y,d=Math.hypot(dx,dy),min=b.r+4.5;
-        if(d<min && d>.01){const nx=dx/d,ny=dy/d;b.x=x+nx*min;b.y=y+ny*min;bounce(b,nx,ny,.88);b.vx+=(rand()-.5)*15;break;}}
-      if(b.y>=555){landed.push(b);spark(b.x,548,b.color);score+=1;nextRoundCount=Math.min(30,nextRoundCount+(Math.floor(clamp((b.x-20)/(320/6),0,5))%3===2?2:1));}
+        if (d >= min) continue;
+        const nx = d ? dx / d : 0;
+        const ny = d ? dy / d : -1;
+        b.x = x + nx * min;
+        b.y = y + ny * min;
+        // A peg is a solid obstacle. Reflect motion toward it from the outside.
+        if (b.vx * nx + b.vy * ny < 0) {
+          bounce(b, -nx, -ny, .88);
+          b.vx += (rand() - .5) * 15;
+        }
+        break;
+      }
+      if (b.y >= 555) {
+        landed.push(b);
+        spark(b.x, 548, b.color);
+        score += 1;
+        const bin = Math.floor(clamp((b.x - 20) / (320 / plinkoBonuses.length), 0, plinkoBonuses.length - 1));
+        nextRoundCount = Math.min(30, nextRoundCount + plinkoBonuses[bin]);
+      }
     }
     if(landed.length){balls=balls.filter(b=>!landed.includes(b));if(!balls.length)nextRound=seconds+1.0;}
   }
@@ -87,8 +106,15 @@
     }else{
       for(const [x,y] of pegs){ctx.beginPath();ctx.arc(x,y,4,0,TAU);ctx.fillStyle='#496785';ctx.fill();}
       ctx.fillStyle='#192839';ctx.fillRect(20,557,320,33);
-      for(let j=1;j<6;j++){ctx.fillStyle='#56758c';ctx.fillRect(20+j*320/6,557,1,33);}
-      const labels=['×2','×1','×3','×2','×1','×2'];ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillStyle='#a8d2f1';labels.forEach((s,i)=>ctx.fillText(s,20+((i+.5)*320/6),577));
+      const binWidth = 320 / plinkoBonuses.length;
+      for (let j = 1; j < plinkoBonuses.length; j += 1) {
+        ctx.fillStyle = '#56758c';
+        ctx.fillRect(20 + j * binWidth, 557, 1, 33);
+      }
+      ctx.font = '12px system-ui';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#a8d2f1';
+      plinkoBonuses.forEach((bonus, i) => ctx.fillText(`+${bonus}`, 20 + (i + .5) * binWidth, 577));
     } ctx.restore();}
   function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#080c13';ctx.fillRect(0,0,W,H);
     const g=ctx.createLinearGradient(0,0,360,640);g.addColorStop(0,'#152535');g.addColorStop(1,'#090a14');ctx.fillStyle=g;ctx.fillRect(0,0,360,640);
@@ -97,17 +123,21 @@
     for(const b of balls){if(b.trail.length>1){for(let i=1;i<b.trail.length;i++){ctx.globalAlpha=i/b.trail.length*.27;ctx.strokeStyle=b.color;ctx.lineWidth=b.r*.65;ctx.beginPath();ctx.moveTo(...b.trail[i-1]);ctx.lineTo(...b.trail[i]);ctx.stroke();}ctx.globalAlpha=1;}
       ctx.shadowBlur=14;ctx.shadowColor=b.color;ctx.fillStyle=b.color;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU);ctx.fill();ctx.shadowBlur=0;}
     for(const p of particles){ctx.globalAlpha=clamp(p.t/.28,0,1);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,2,2);}ctx.globalAlpha=1;
-    ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillStyle='#8ea8bb';ctx.fillText('MODE / '+current.toUpperCase(),15,25);ctx.fillText('SEED / '+String($('seed').value),15,41);
+    ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillStyle='#8ea8bb';ctx.fillText(localized('SEED / ', 'STARTWERT / ') + $('seed').value,15,25);
   }
   let statsTimer=0;
   function updateStats(){ $('time').textContent=seconds.toFixed(1)+' s';$('count').textContent=String(balls.length);$('progress').textContent=String(score); }
   function frame(now){ if(!rafLast)rafLast=now;let elapsed=Math.min((now-rafLast)/1000,.1);rafLast=now;
     accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}statsTimer+=elapsed;if(statsTimer>.08){updateStats();statsTimer=0;}
     draw();frameRequest=requestAnimationFrame(frame);}
-  function setPaused(value) {
-    paused = value;
+  function updateLabels() {
+    $('mode-label').textContent = $('mode').selectedOptions[0].textContent;
     $('toggle').textContent = paused ? localized('Resume', 'Weiter') : 'Pause';
     $('status').textContent = paused ? localized('Paused', 'Pausiert') : localized('Running', 'Läuft');
+  }
+  function setPaused(value) {
+    paused = value;
+    updateLabels();
     if (paused) {
       cancelAnimationFrame(frameRequest);
       frameRequest = 0;
@@ -120,15 +150,8 @@
   $('restart').addEventListener('click',()=>{reset();setPaused(false);});
   $('toggle').addEventListener('click',()=>setPaused(!paused));
   $('speed').addEventListener('input',()=>{$('speed-value').textContent=$('speed').value;});
+  $('speed').addEventListener('change',reset);
   $('mode').addEventListener('change',reset);$('gravity').addEventListener('change',reset);$('seed').addEventListener('change',reset);
-  // Preserve site language preference without depending on the parent site's scripts.
-  let lang = null; try {lang=localStorage.getItem('notedbit-language')||localStorage.getItem('notedbit-lang');} catch(_) { /* storage can be disabled */ }
-  if (lang === 'de') {
-    document.documentElement.lang = 'de';
-    document.title = 'Archivierter Simulationsprototyp — notedbit';
-    document.querySelectorAll('[data-de]').forEach(element => element.textContent = element.dataset.de);
-    document.querySelectorAll('[data-aria-label-de]').forEach(element => element.setAttribute('aria-label', element.dataset.ariaLabelDe));
-  }
-  reset();
-  setPaused(paused);
+  document.addEventListener('notedbit:languagechange', () => { updateLabels(); draw(); });
+  document.addEventListener('DOMContentLoaded', () => { reset(); setPaused(paused); });
 })();

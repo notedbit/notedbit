@@ -48,15 +48,16 @@
     <img class="project-pixel-art" src="../assets/dungeoncrawler-gameplay.png" width="656" height="656" loading="lazy" decoding="async" alt="Rendered dungeon with the player character and enemies" data-alt-de="Gerendertes Labyrinth mit Spielfigur und Gegnern">
   </section>
   <section class="project-section section-shell">
-    <h2 data-de="Spielbare Level erzeugen">Generating a playable maze</h2>
+    <h2 data-de="Level und Spielzüge im Browser">Levels and turns in the browser</h2>
     <div>
-      <p data-de="Im C++-Original bildet ein Raster den Dungeon ab. Spielfigur, Gegner und Gegenstände haben eigene Klassen. Bei der zufälligen Levelgenerierung wird geprüft, welche Bereiche erreichbar sind.">The original C++ project used a grid to represent the dungeon and separate classes for the player, enemies and items. Randomized level generation includes reachability checks so the map can be traversed.</p>
+      <p data-de="Die Adaption zeichnet ein 20 × 20 Felder großes Raster auf eine Canvas. Bei der Levelgenerierung prüft eine Breitensuche den Weg vom Start zum Tor. Die Gegnerrunde folgt auf den eigenen Zug. Truhen geben Gold und Lebenspunkte, und der Magier kann Gold für Teleportation einsetzen.">The adaptation draws a 20 × 20 grid on a canvas. During level generation, a breadth-first search checks for a route from the start to the gate. Enemies move after the player’s turn. Chests grant gold and health, and the mage can spend gold to teleport.</p>
+      <p data-de="Die Browserversion unterstützt Tastatur und Touch. Die Pixelgrafiken werden vor einem neuen Lauf geladen. Scheitert eine Grafikanfrage, lässt sich der Ladevorgang über die Startschaltfläche erneut auslösen.">The browser version supports keyboard and touch controls. It loads the sprites before starting a run. If a sprite fails to load, the start button lets the player retry.</p>
     </div>
   </section>
   <section class="project-section section-shell">
-    <h2 data-de="Entstehung und Umfang">Origin and scope</h2>
+    <h2 data-de="Ursprüngliche Studienarbeit">Original coursework</h2>
     <div>
-      <p data-de="Die Studienarbeit entstand 2022/23 im Rahmen von Algorithmen und Datenstrukturen an der Universität Osnabrück. Für die Grafik kam AlgoViz/SVG zum Einsatz. Im Website-Repository liegt die separate JavaScript-Adaption. Das archivierte C++-Original ist hier als Fallstudie dokumentiert.">The 2022/23 coursework for Algorithms and Data Structures at the University of Osnabrück used AlgoViz/SVG for graphics. The website repository contains the separate JavaScript adaptation. The archived C++ original is described here as a case study.</p>
+      <p data-de="Ich habe das Original 2022/23 für Algorithmen und Datenstrukturen an der Universität Osnabrück entwickelt. Figuren, Gegner und Gegenstände hatten eigene C++-Klassen, die Grafik nutzte AlgoViz und SVG. Der C++-Quellcode liegt im privaten Archiv. Das öffentliche Repository enthält die spätere JavaScript-Adaption.">I developed the original in 2022/23 for Algorithms and Data Structures at the University of Osnabrück. The player, enemies and items had separate C++ classes, and graphics used AlgoViz and SVG. The C++ source is archived privately. The public repository contains the later JavaScript adaptation.</p>
       <a class="project-link" href="https://github.com/notedbit/notedbit/tree/main/games/dungeoncrawler" rel="noopener noreferrer"><span data-de="Quellcode der Browserversion ansehen">Browse browser game source</span> <span aria-hidden="true">↗</span></a>
     </div>
   </section>

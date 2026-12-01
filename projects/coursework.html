@@ -36,23 +36,24 @@
   <header class="project-intro section-shell">
     <a class="project-back" href="./#introcpp"><span data-de="Projektarchiv">Project archive</span> <span aria-hidden="true">←</span></a>
     <h1 data-de="Programmier- und Rechnerarchitekturübungen">Programming &amp; Computer Architecture Coursework</h1>
-    <p class="project-lede" data-de="Frühere Studienabgaben zu C++-Grundlagen, digitaler Logik und RISC-V-Assembler.">Earlier university submissions in introductory C++ programming, digital logic and RISC-V assembly.</p>
-    <p class="project-meta"><span>2022–2023</span><span data-de="Ausgewählte Studienarbeiten">Selected coursework</span><span>C++ · Digital · RISC-V</span></p>
-
+    <p class="project-lede" data-de="Ausgewählte C++-Studienübungen und eigene Abgaben zu digitaler Logik und RISC-V-Assembler.">Selected C++ coursework and my own submissions in digital logic and RISC-V assembly.</p>
+    <p class="project-meta"><span>2022–2024</span><span data-de="Ausgewählte Studienarbeiten">Selected coursework</span><span>C++ · Digital · RISC-V</span></p>
   </header>
   <section class="project-section section-shell" id="cpp">
     <h2 data-de="C++-Einführungsprogramme">Introductory C++ programs</h2>
     <div>
       <p data-de="Die Übungen von Oktober bis Dezember 2023 behandeln Konsolenein- und -ausgabe, Bedingungen und einfache Umformungen, etwa eine Währungsumrechnung mit festem Kurs und ein einfaches Briefformular.">The October–December 2023 exercises cover console input and output, branching and basic transformations, with examples such as fixed-rate currency conversion and basic letter formatting.</p>
+      <p data-de="Textrechner und Bubble Sort stammen aus Gruppenarbeiten von 2023/24. Eine spätere, KI-gestützte JavaScript-Adaption macht das Rechnen mit deutschen Zahlwörtern und das Sortieren von drei Werten im Browser nachvollziehbar.">The text calculator and Bubble Sort came from group exercises in 2023/24. A later AI-assisted JavaScript adaptation lets you calculate with German number words and follow how Bubble Sort orders three values.</p>
+      <a class="project-link" href="../demos/cpp-exercises/"><span data-de="Browserübungen ausprobieren">Try the browser exercises</span> <span aria-hidden="true">→</span></a>
     </div>
   </section>
   <section class="project-section section-shell" id="hardware">
     <h2 data-de="Digitale Logik und RISC-V">Digital logic and RISC-V</h2>
     <div>
-      <p data-de="Meine Abgaben von November 2022 bis Januar 2023 umfassen Schaltungen in Digital und Übungen in RISC-V-Assembler. Der Auszug zeigt die Einrichtung eines Timer-Interrupts.">My own submissions from November 2022 to January 2023 include Digital schematics and RISC-V assembly exercises. The excerpt shows setup instructions for a timer interrupt.</p>
+      <p data-de="Meine Abgaben von November 2022 bis Januar 2023 umfassen Schaltungen in Digital und Übungen in RISC-V-Assembler. Im Auszug setzt der Code zunächst den Vergleichswert des Timers und konfiguriert anschließend Register für den Interrupt.">My submissions from November 2022 to January 2023 include Digital schematics and RISC-V assembly exercises. The excerpt first sets the timer’s compare value and then configures registers for the interrupt.</p>
       <figure class="source-evidence">
         <figcaption data-de="Auszug aus meiner Abgabe vom Januar 2023.">Excerpt from my January 2023 submission.</figcaption>
-        <pre tabindex="0"><code>        .section    .data
+        <pre tabindex="0" lang="de"><code>        .section    .data
 message: .asciz      "Meine Nachricht\n"
         .section    .text
         .globl      _start
