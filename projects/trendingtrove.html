@@ -4,12 +4,12 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <title data-de="Automatisierte Videoproduktion — notedbit">Automated Video Production — notedbit</title>
-  <meta content="A Python prototype for turning product data into narrated vertical videos with local speech synthesis. Includes a 62.5-second sample." data-content-de="Ein Python-Prototyp erzeugt aus Produktdaten vertonte Hochformatvideos mit lokaler Sprachsynthese. Mit einem 62,5 Sekunden langen Beispiel." name="description">
+  <meta content="How a Python prototype uses Qwen, Kokoro and FFmpeg to turn product data into narrated vertical videos. Includes an early sample." data-content-de="Wie ein Python-Prototyp mit Qwen, Kokoro und FFmpeg aus Produktdaten vertonte Hochformatvideos erzeugt. Mit einer frühen Beispielausgabe." name="description">
   <meta content="#121615" name="theme-color"/>
   <meta content="website" property="og:type"/>
   <meta content="notedbit" property="og:site_name">
   <meta content="Automated Video Production — notedbit" data-content-de="Automatisierte Videoproduktion — notedbit" property="og:title">
-  <meta content="A Python prototype for turning product data into narrated vertical videos with local speech synthesis. Includes a 62.5-second sample." data-content-de="Ein Python-Prototyp erzeugt aus Produktdaten vertonte Hochformatvideos mit lokaler Sprachsynthese. Mit einem 62,5 Sekunden langen Beispiel." property="og:description">
+  <meta content="How a Python prototype uses Qwen, Kokoro and FFmpeg to turn product data into narrated vertical videos. Includes an early sample." data-content-de="Wie ein Python-Prototyp mit Qwen, Kokoro und FFmpeg aus Produktdaten vertonte Hochformatvideos erzeugt. Mit einer frühen Beispielausgabe." property="og:description">
   <meta content="https://notedbit.com/projects/trendingtrove.html" property="og:url"/>
   <meta content="https://notedbit.com/assets/og-preview.png" property="og:image"/>
   <meta content="1200" property="og:image:width">
@@ -42,26 +42,26 @@
   </header>
   <section class="project-evidence section-shell" id="sample">
     <div>
-      <h2 data-de="Generiertes Prototypvideo">Generated prototype video</h2>
-      <p data-de="62,5 Sekunden bei 1080 × 1920. Diese frühe Ausgabe zeigt Szenenlayouts, Vertonung und gerenderte Untertitel.">62.5 seconds at 1080 × 1920. This earlier output shows scene layouts, narration and rendered captions.</p>
-      <p data-de="Kategorieauswahl und Sprachqualität werden noch überarbeitet. Ein separater Linux-Test erzeugte ein anderes Video.">Category selection and narration quality still need work. A separate Linux test produced a different clip.</p>
-      <p id="visual-summary"><strong data-de="Bildbeschreibung">Visual summary</strong>. <span data-de="Der Clip wechselt zwischen Produktfotos, Detailaufnahmen und kurzen Texteinblendungen. Eine Schlussfolie zeigt die vier vorgestellten Produkte zusammen.">The clip alternates product photos, close-ups and short text overlays. A final slide brings the four featured products together.</span></p>
+      <h2 data-de="Frühe Ausgabe">Early output</h2>
+      <p id="video-info" data-de="62,5 Sekunden bei 1080 × 1920. Der Clip enthält gesprochene Sprache und fest eingeblendete Untertitel. Eine separate Untertitelspur und ein vollständiges Transkript fehlen.">62.5 seconds at 1080 × 1920. The clip contains narration and burned-in captions. A separate caption track and a full transcript are unavailable.</p>
+      <p id="visual-summary"><strong data-de="Bildbeschreibung">Visual summary</strong><br><span data-de="Der Clip beginnt mit einem Spiralkabel. Es folgen Produktfotos, Detailaufnahmen und Texteinblendungen zu einem Haarfänger, einem Telefonhörer im Retrodesign, einer Hülle für Kosmetiktuchboxen und einem USB-C-Spiralkabel. Die Schlussfolie zeigt alle vier Produkte.">The clip opens with a coiled cable. It then shows product photos, close-ups and text overlays for a hair catcher, a retro handset, a tissue-box cover and a coiled USB-C cable. The closing slide shows all four products.</span></p>
     </div>
-    <video id="video-sample" aria-describedby="visual-summary" controls playsinline preload="none" width="270" height="480"
+    <video id="video-sample" aria-describedby="video-info visual-summary" controls playsinline preload="none" width="270" height="480"
         poster="../assets/trending-trove-poster.jpg" aria-label="Product video prototype" data-aria-label-de="Produktvideo-Prototyp">
         <source src="../assets/trending-trove-prototype.mp4" type="video/mp4">
       </video>
   </section>
   <section class="project-section section-shell">
-    <h2 data-de="Vom Skript zum Render">From script to render</h2>
+    <h2 data-de="Von Produktdaten zum Video">From product data to video</h2>
     <div>
-      <p data-de="Der Python-Ablauf übergibt Produktinformationen an ein lokales Qwen-Modell, nutzt Kokoro zur Sprachsynthese und bereitet Szenen mit Zeitmarken und Untertiteln für FFmpeg auf. Die Projektdokumentation beschreibt außerdem eine PySide6-Oberfläche.">The Python workflow passes product information to a local Qwen model, uses Kokoro for speech synthesis and assembles timed scenes and captions for FFmpeg. The project documentation also describes a PySide6 desktop interface.</p>
+      <p data-de="Die Python-Pipeline ist in Produktdaten, Skriptgenerierung, Audio, Storyboard und Rendering gegliedert. Ein lokales Qwen-Modell erzeugt das Skript, Kokoro liefert die Vertonung, und FFmpeg rendert Szenen und Untertitel mit Zeitmarken. Die ursprüngliche Projektdokumentation beschreibt außerdem eine Desktop-Oberfläche mit PySide6.">The Python pipeline is split into product data, script generation, audio, storyboard and rendering. A local Qwen model writes the script, Kokoro synthesizes the narration, and FFmpeg renders the timed scenes and captions. The original project documentation also describes a PySide6 desktop interface.</p>
     </div>
   </section>
   <section class="project-section section-shell">
-    <h2 data-de="Was das Audit belegt">What the audit verified</h2>
+    <h2 data-de="Nachweis und offene Tests">Evidence and remaining tests</h2>
     <div>
-      <p data-de="Das Audit vom November 2026 hat den Clip bytegenau mit der archivierten Projektausgabe abgeglichen und die Module für Produktdaten, Skript, Audio, Storyboard und Rendering geprüft. Ein neuer vollständiger Renderlauf und eine Prüfung unter Windows stehen aus.">The November 2026 audit matched the clip byte for byte with the archived project output and inspected the product, script, audio, storyboard and rendering modules. A fresh full render and Windows runtime validation are still open.</p>
+      <p data-de="Im November 2026 wurde der Clip bytegenau mit der archivierten Projektausgabe abgeglichen. Der separat dokumentierte Linux-Lauf erzeugte einen anderen Clip.">In November 2026, the clip was matched byte for byte against the archived project output. The separately documented Linux run produced a different clip.</p>
+      <p data-de="Kategorieauswahl und Sprachqualität brauchen weitere Arbeit. Die Python-Quellen liegen im privaten Archiv. Ein neuer vollständiger Renderlauf und ein Lauf unter Windows stehen aus.">Category selection and narration quality need more work. The Python source is archived privately. A fresh full render and a Windows run are still pending.</p>
     </div>
   </section>
   <div class="project-end section-shell">

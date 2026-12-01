@@ -246,8 +246,11 @@ async function interaction(browser, engine) {
  for (const id of ['featured-video','featured-dungeon','featured-website','about','skills','contact']) assert.equal(await desktop.locator('#' + id).count(), 1, id);
  await open(desktop, 'projects/');
  const filter = value => desktop.locator(`[data-filter="${value}"]`);
- const visible = () => desktop.locator('details.archive-record:visible').count();
+ const results = desktop.locator('details.archive-record:visible');
+ const visible = () => results.count();
  assert.equal(await visible(), 11);
+ assert.deepEqual(await results.evaluateAll(items => items.slice(0, 4).map(item => item.id)),
+  ['website', 'dungeon', 'linux', 'video']);
  await filter('all').focus();
  await desktop.keyboard.press('ArrowRight');
  assert.equal(await filter('software').getAttribute('aria-pressed'), 'true');
@@ -257,14 +260,22 @@ async function interaction(browser, engine) {
   assert.equal(await visible(), expected);
  }
  const search = desktop.locator('#project-search');
- for (const [query, expected] of [['risc-v',1],['simul',1],['xxxxxxxxxx',0],['',11]]) {
+ for (const [query, expected] of [['risc-v',1],['simul',1],['trendingtrove',1],['xxxxxxxxxx',0],['',11]]) {
   await search.fill(query);
   assert.equal(await visible(), expected);
  }
  await filter('coursework').click();
+ await search.fill('Waehrungsumrechnung');
+ assert.equal(await visible(), 1);
+ assert.equal(await results.first().getAttribute('id'), 'introcpp');
  await search.fill('xxxxxxxxxx');
+ const feedback = desktop.locator('[data-result-count]');
  const resetFilters = desktop.locator('[data-archive-reset]');
  assert.equal(await visible(), 0);
+ assert.equal(await feedback.textContent(), 'No projects found.');
+ await switchTo(desktop, 'de');
+ assert.equal(await feedback.textContent(), 'Keine Projekte gefunden.');
+ await switchTo(desktop, 'en');
  assert.equal(await resetFilters.isVisible(), true);
  await resetFilters.press('Enter');
  assert.equal(await filter('all').getAttribute('aria-pressed'), 'true');
@@ -281,7 +292,19 @@ async function interaction(browser, engine) {
  assert.equal(await desktop.locator('details.archive-record[open]').count(), 11);
  await desktop.locator('[data-archive-expand="none"]').click();
  assert.equal(await desktop.locator('details.archive-record[open]').count(), 0);
+ await desktop.evaluate(() => { location.hash = '#software'; });
+ await desktop.waitForFunction(() => document.querySelector('[data-filter="software"]').getAttribute('aria-pressed') === 'true');
+ assert.equal(await visible(), 5);
+ await filter('systems').click();
+ assert.equal(new URL(desktop.url()).hash, '');
  await open(desktop, 'projects/#dungeon');
+ assert.equal(await filter('all').getAttribute('aria-pressed'), 'true');
+ assert.equal(await visible(), 11);
+ await desktop.waitForFunction(() => {
+  const header = document.querySelector('.site-header').getBoundingClientRect();
+  const summary = document.querySelector('#dungeon summary').getBoundingClientRect();
+  return summary.top >= header.bottom && summary.bottom <= innerHeight;
+ });
  const gameToggle = desktop.locator('[data-game-toggle]');
  await gameToggle.focus();
  await desktop.keyboard.press('Enter');
@@ -295,6 +318,13 @@ async function interaction(browser, engine) {
  await gameToggle.click();
  assert.equal(await desktop.locator('[data-game-src]').getAttribute('src'), null);
  await open(desktop, 'projects/#%');
+ await open(desktop, '404.html');
+ assert.equal(await desktop.locator('html').getAttribute('lang'), 'de');
+ assert.equal(await desktop.locator('meta[name="robots"]').getAttribute('content'), 'noindex');
+ assert.match(await desktop.locator('main h1').textContent(), /Seite nicht gefunden/);
+ assert.equal(await desktop.locator('main h1 [lang="en"]').textContent(), 'Page not found');
+ await desktop.locator('main a[href="/"]').press('Enter');
+ await desktop.waitForURL(origin + '/');
  await open(desktop, 'games/dungeoncrawler/');
  const start = desktop.locator('[data-start]');
  await start.focus();

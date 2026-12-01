@@ -184,7 +184,7 @@
   padding-block: 0 1rem;
 }
 
-.archive-ledger :is(.archive-tools, .archive-records, .archive-record, .archive-group, .archive-game-frame, .archive-game-launch)[hidden] {
+.archive-ledger :is(.archive-tools, .archive-reset, .archive-records, .archive-record, .archive-group, .archive-game-frame, .archive-game-launch)[hidden] {
   display: none;
 }
 
@@ -255,7 +255,7 @@
 }
 
 .archive-ledger :is(.archive-filters, .archive-view-switch, .archive-bulk-actions) button {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: .35rem .52rem;
   border: 1px solid transparent;
   border-radius: 0;
@@ -282,7 +282,10 @@
 
 .archive-ledger .archive-group {
   margin: 0 0 1.65rem;
-  scroll-margin-top: 1rem;
+}
+
+.archive-ledger :is(.archive-group, .archive-record) {
+  scroll-margin-top: calc(var(--header-height) + .75rem);
 }
 
 .archive-ledger .archive-group-label {
@@ -302,7 +305,6 @@
   padding: 0;
   margin: 0;
   border-bottom: 1px solid var(--portfolio-line);
-  scroll-margin-top: 1rem;
 }
 
 .archive-ledger .archive-record summary {

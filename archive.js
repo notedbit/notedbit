@@ -17,21 +17,33 @@ let category = 'all';
 let currentPlacement;
 
 function normalize(text) {
-  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ß', 'ss');
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+    .replaceAll('ß', 'ss').replace(/[‐‑–—]/g, '-');
 }
 
-const recordData = records.map(record => ({
-  record,
-  parent: record.parentElement,
-  searchText: normalize([
+const recordData = records.map(record => {
+  const text = [
     record.id,
+    record.dataset.searchKeywords,
     record.querySelector('summary').textContent,
     ...[...record.querySelectorAll('summary [data-de], .archive-record-description')]
       .flatMap(node => [node.textContent, node.dataset.de])
-  ].join(' '))
-}));
-const chronological = [...records].sort((first, second) =>
-  Number(second.dataset.sortYear) - Number(first.dataset.sortYear));
+  ].join(' ').toLowerCase();
+  const transliterated = text.replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue');
+  return {
+    record,
+    parent: record.parentElement,
+    searchText: normalize(text + ' ' + transliterated)
+  };
+});
+
+const orderedRecords = [...records].sort((first, second) => {
+  const firstOrder = Number(first.dataset.featuredOrder ?? Infinity);
+  const secondOrder = Number(second.dataset.featuredOrder ?? Infinity);
+  return firstOrder === secondOrder
+    ? Number(second.dataset.sortYear) - Number(first.dataset.sortYear)
+    : firstOrder - secondOrder;
+});
 
 function currentHash() {
   try {
@@ -50,11 +62,10 @@ function setProjectHash(id = '') {
 function updateArchive() {
   const all = category === 'all';
   if (all !== currentPlacement) {
-    if (all) flatList.append(...chronological);
+    if (all) flatList.append(...orderedRecords);
     else recordData.forEach(({record, parent}) => parent.append(record));
     currentPlacement = all;
   }
-  flatList.hidden = !all;
 
   const query = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
   reset.hidden = all && !search.value;
@@ -70,6 +81,7 @@ function updateArchive() {
       if (record.id === linkedProject) setProjectHash();
     }
   }
+  flatList.hidden = !all || count === 0;
   for (const group of groups) {
     group.hidden = all || !group.querySelector('.archive-record:not([hidden])');
   }
@@ -84,10 +96,16 @@ function updateArchive() {
   if (feedback.textContent !== next) feedback.textContent = next;
 }
 
+function changeCategory(nextCategory) {
+  category = nextCategory;
+  const linkedSection = groups.find(group => group.id === currentHash());
+  if (linkedSection && linkedSection.id !== category) setProjectHash();
+  updateArchive();
+}
+
 filters.forEach((filter, index) => {
   filter.addEventListener('click', () => {
-    category = filter.dataset.filter;
-    updateArchive();
+    changeCategory(filter.dataset.filter);
   });
   filter.addEventListener('keydown', event => {
     let next;
@@ -159,25 +177,23 @@ function openHash() {
   const id = currentHash();
   const project = records.find(record => record.id === id);
   const group = groups.find(section => section.id === id);
-  if (!project && !group) return;
-  category = project?.dataset.category ?? group.id;
+  if (!project && !group) return false;
+  category = group?.id ?? 'all';
   search.value = '';
   updateArchive();
   if (project) records.forEach(record => { record.open = record === project; });
   requestAnimationFrame(() => (project || group).scrollIntoView({block: 'start', behavior: 'instant'}));
+  return true;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  updateArchive();
-  openHash();
   archiveTools.hidden = false;
+  if (!openHash()) updateArchive();
 }, {once: true});
 reset.addEventListener('click', () => {
   search.value = '';
-  category = 'all';
-  setProjectHash();
   search.focus();
-  updateArchive();
+  changeCategory('all');
 });
 search.addEventListener('input', updateArchive);
 document.addEventListener('notedbit:languagechange', updateArchive);
